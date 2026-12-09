@@ -2,6 +2,14 @@ import React from 'react';
 import Link from 'next/link';
 
 export const metadata = {
+  alternates: { canonical: '/terms-of-service' },
+  openGraph: {
+    type: 'website',
+    siteName: 'Unlmtd Brands',
+    url: '/terms-of-service',
+    title: 'Terms of Service | Unlmtd Brands LLC',
+    description: 'Terms of Service for Unlmtd Brands LLC',
+  },
   title: 'Terms of Service | Unlmtd Brands LLC',
   description: 'Terms of Service for Unlmtd Brands LLC',
 };
@@ -13,7 +21,7 @@ export default function TermsOfServicePage() {
         {/* Back link */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 mb-10 font-sans"
+          className="inline-flex min-h-[44px] items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 mb-10 font-sans"
         >
           ← Back to Home
         </Link>

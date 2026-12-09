@@ -24,17 +24,17 @@ The production server also uses port 4028. Next.js checks types during the build
 
 | Route | Behavior |
 | --- | --- |
-| `/` | Home, product cards, Mission, Philosophy, About, and email contact. Includes responsive navigation, scroll reveals, and hover effects. |
+| `/` | Single-page site with the Our Work portfolio, About, and email contact. |
 | `/privacy-policy` | Privacy Policy |
 | `/terms-of-service` | Terms of Service |
 | `/robots.txt`, `/sitemap.xml` | Search engine metadata |
 | Unmatched paths | Custom 404 with Back and Home controls |
 
-Product links go to the Mental Reps App Store listing and the MindFULL Athlete and FREEBEING YouTube channels. Contact uses `mailto:hello@unlmtdpotential.com`. There are no application API routes, database, authentication, payments, or contact form. The privacy policy contains an existing reference to a contact form. The page copy was preserved. Rocket analytics and editor scripts were removed, so analytics continuity is outside this migration.
+Portfolio links go to the Mental Reps website and the MindFULL Athlete and FREEBEING YouTube channels. Contact uses `mailto:hello@unlmtdpotential.com`. There are no application API routes, database, authentication, payments, or contact form. The privacy policy contains an existing reference to a contact form. The page copy was preserved. Rocket analytics and editor scripts were removed, so analytics continuity is outside this migration.
 
 ## Environment
 
-No secrets are required. `NEXT_PUBLIC_SITE_URL` is an optional **public** HTTPS origin for the site's metadata, sitemap, and robots file. Set it in Netlify's production build environment after choosing the primary custom domain. For the initial deploy the site uses Netlify's `URL`. Branch deploys and Deploy Previews use `DEPLOY_PRIME_URL` when available. Local builds default to `http://localhost:4028`.
+No environment variables are required. Metadata and the sitemap use `https://unlmtdpotential.com` as the canonical origin. Netlify branch deploys and deploy previews disallow crawling in `robots.txt`.
 
 The original Rocket export's environment file is retained locally as `.env.rocket-backup`. Next.js does not load it and Git ignores it. Leave its unused Supabase, Stripe, analytics, advertising, and AI provider values out of Netlify. Rotate any live private credentials that were shared outside their intended storage. Commit `.env.example` and `package-lock.json`.
 
@@ -55,8 +55,8 @@ The original Rocket export's environment file is retained locally as `.env.rocke
    Confirm the staged list includes the lockfile and `.env.example` and excludes the Rocket environment backup, dependency directory, and build output.
 
 2. In Netlify, choose **Add new project → Import a Git repository → GitHub**. Select only the new Unlmtd Brands repository. Choose `main` and leave the base directory at the repository root. `netlify.toml` provides `npm run lint && npm run build && npm run type-check` and publishes `.next`. Netlify detects Next.js and installs its adapter automatically. The `.nvmrc` selects Node 24.
-3. Publish to the Netlify-provided hostname. Verify the home and legal pages, a missing URL, desktop and mobile navigation, images and fonts, App Store and YouTube links, email link, and the origin in robots, sitemap, and Open Graph metadata.
-4. After separate DNS approval, add the confirmed Unlmtd Brands domain in Netlify and set the primary hostname. Save the existing DNS records for rollback. Use Netlify's **Pending DNS verification** instructions for that project to update website records at the current DNS provider. Preserve mail and other unrelated records. Set the production build variable `NEXT_PUBLIC_SITE_URL` to the primary HTTPS origin and redeploy.
+3. Publish to the Netlify-provided hostname. Verify the home and legal pages, a missing URL, desktop and mobile navigation, images and fonts, the Mental Reps website and YouTube links, email link, and the origin in robots, sitemap, and Open Graph metadata.
+4. After separate DNS approval, add the confirmed Unlmtd Brands domain in Netlify and set the primary hostname. Save the existing DNS records for rollback. Use Netlify's **Pending DNS verification** instructions for that project to update website records at the current DNS provider. Preserve mail and other unrelated records.
 5. Verify the primary and alternate hostnames, HTTPS, and the same smoke checks on the custom domain. Keep Rocket hosting available until the cutover is verified. If cutover fails, restore the previous website DNS records.
 
 [Netlify repository deployment](https://docs.netlify.com/start/quickstarts/deploy-from-repository/) · [Next.js on Netlify](https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/) · [External DNS setup](https://docs.netlify.com/manage/domains/configure-domains/configure-external-dns/)

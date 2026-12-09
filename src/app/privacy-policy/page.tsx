@@ -2,6 +2,14 @@ import React from 'react';
 import Link from 'next/link';
 
 export const metadata = {
+  alternates: { canonical: '/privacy-policy' },
+  openGraph: {
+    type: 'website',
+    siteName: 'Unlmtd Brands',
+    url: '/privacy-policy',
+    title: 'Privacy Policy | Unlmtd Brands LLC',
+    description: 'Privacy Policy for Unlmtd Brands LLC',
+  },
   title: 'Privacy Policy | Unlmtd Brands LLC',
   description: 'Privacy Policy for Unlmtd Brands LLC',
 };
@@ -13,7 +21,7 @@ export default function PrivacyPolicyPage() {
         {/* Back link */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 mb-10 font-sans"
+          className="inline-flex min-h-[44px] items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 mb-10 font-sans"
         >
           ← Back to Home
         </Link>

@@ -1,47 +1,43 @@
-import React from 'react';
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, Manrope } from 'next/font/google';
+import localFont from 'next/font/local';
 import { siteUrl } from './site-url';
 import '../styles/tailwind.css';
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-fraunces',
-  display: 'swap',
-});
-
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
+const manrope = localFont({
+  src: './fonts/manrope-latin.woff2',
+  weight: '200 800',
   variable: '--font-manrope',
   display: 'swap',
 });
 
+const title = 'Unlmtd Brands | Building for Human Potential';
+const description = "An independent company creating products and experiences that expand what's possible.";
+
 export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
+  themeColor: '#f4f3ee',
 };
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: 'Unlmtd Brands — Building Tools for Human Potential',
-  description: 'Unlmtd Brands LLC develops software, digital products, and educational experiences that help people learn faster, perform better, and unlock their potential.',
+  title,
+  description,
   icons: {
-    icon: [{ url: '/assets/images/UnlmtdBrandsMascot-1782945207947.png', type: 'image/png' }],
+    icon: '/favicon.ico',
   },
   openGraph: {
-    title: 'Unlmtd Brands — Human Potential',
-    description: 'Independent software company building intentional tools for human potential.',
-    images: [{ url: '/assets/images/app_logo.png', width: 1200, height: 630 }],
+    type: 'website',
+    siteName: 'Unlmtd Brands',
+    url: '/',
+    title,
+    description,
+    images: [{ url: '/assets/brand/unlmtd-social.png', width: 1200, height: 630, alt: 'Unlmtd Brands mascot and wordmark' }],
   },
+  twitter: { card: 'summary_large_image' },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${manrope.variable}`}>
+    <html lang="en" className={manrope.variable}>
       <body className={manrope.className}>{children}</body>
     </html>
   );

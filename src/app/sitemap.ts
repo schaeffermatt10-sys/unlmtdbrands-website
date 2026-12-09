@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { siteUrl } from './site-url';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: siteUrl.origin, lastModified: new Date(), changeFrequency: 'monthly', priority: 1.0 },
-  ];
+  return ['/', '/privacy-policy', '/terms-of-service'].map((pathname) => ({
+    url: new URL(pathname, siteUrl).href,
+  }));
 }
